@@ -26,7 +26,7 @@
 
 ## GitHub
 
-- Different GitHub accounts own different repos. Before writing an issue or comment to a **public** repo with `gh`, ask the user to confirm which GitHub account to use, and save the answer in the project's instruction file (`AGENTS.md` or `CLAUDE.md`). Private repos need no confirmation, since GitHub limits access to them.
+- Different GitHub accounts own different repos. Before writing an issue or comment to a **public** repo with `gh`, use the account saved for that repo, in memory or in the project's instruction file (`AGENTS.md` or `CLAUDE.md`). If none is saved, ask the user, then save the answer with the repo's `owner/repo`: in memory if your tool keeps one across sessions, otherwise in the instruction file. Private repos skip this, since GitHub limits access to them.
 
 ## Web requests
 
