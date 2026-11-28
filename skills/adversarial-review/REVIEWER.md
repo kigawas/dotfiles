@@ -92,6 +92,9 @@ Before you report:
 - check that `git diff` in each worktree of yours prints nothing: a tracked file
   it shows, such as a rewritten lockfile, means every run after the rewrite
   tested a tree other than the diff, so name it;
+- drop each database your runs created, unless its server keeps its data in your
+  scratch folder, and check that the server no longer lists it: a test runner
+  killed mid-run leaves its own behind;
 - stop every service you started, as the running rules say;
 - remove each worktree you added with `git worktree remove --force <worktree>`,
   since one holding staged changes refuses without `--force`, and check that
