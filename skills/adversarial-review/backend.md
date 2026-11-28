@@ -75,8 +75,10 @@ Beyond [the general checks](REVIEWER.md#tests-that-pass-by-construction):
 - **Artefacts**: behaviour of a local stand-in (a fake service, a test backend,
   local auth) pinned as the real system's.
 - **A shared environment**: a shared stack or database holds other runners'
-  evidence too. Keep your probes to well-formed data you created yourself, and
-  leave shared services running and seeded as you found them. Where a finding
-  needs input that would crash a shared service, show it from the code instead.
+  evidence too. Beyond a database of your own on a local database server, write
+  to one only where the running rules or the brief allow it, and then only
+  well-formed data you created yourself; leave shared services running and
+  seeded as you found them. Where a finding needs input that would crash a
+  shared service, show it from the code instead.
 - **Harness changes**: the effect of a fixture or cleanup change on every test
   that uses it.
