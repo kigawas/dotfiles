@@ -11,8 +11,9 @@ prose only where the brief asks for it.
 Verify each claim at its source: `file:line` for code, the installed package for
 library behaviour, `gh` for issues and PRs, the work itself at its page or URL
 for a historical or scholarly fact. A claim about how a tool behaves (git, gh, a
-package manager, a shell) is settled by running it in a scratch directory under
-`/tmp`, deleted afterwards, not by memory or its docs. Every cited test name must
+package manager, a shell) is settled by running it in a folder inside your
+scratch folder ([REVIEWER.md](REVIEWER.md#where-you-run), step 1), deleted
+afterwards, not by memory or its docs. Every cited test name must
 be declared in the file it is cited under, on the line that defines it, such as
 `def <name>(`, `fun <name>(`, `func <name>(` or `it("<name>"`, in any of their
 variants, such as `async def`, a name in backticks, or a name nested in

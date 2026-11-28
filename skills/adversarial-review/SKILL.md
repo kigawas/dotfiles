@@ -206,5 +206,5 @@ the prompt and add it to the notes, so the next prompt need not carry it.
 
   By default, Codex's read-only and workspace-write sandboxes refuse
   `git worktree add`, which writes in `.git`. Where it is refused, a Codex
-  review reads rather than runs ([REVIEWER.md](REVIEWER.md#where-you-run)),
+  review reads rather than runs ([REVIEWER.md](REVIEWER.md#read-and-run-only)),
   and its verdict says so.

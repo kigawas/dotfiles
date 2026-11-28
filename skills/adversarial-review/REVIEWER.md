@@ -63,10 +63,18 @@ own records are also an exception: adding and removing your worktrees, and the
 objects that loading the staged tree writes (Where you run, step 2). Run
 everything else in scratch: in your own worktrees
 ([Where you run](#where-you-run)), where you may build, mutate and delete, or
-in toy projects of your own. Beyond that: no edits, no commits, no stash,
-nothing posted anywhere, and no writes outside scratch, such as a disposable
-database or the battery's backups. An install may add to a shared download
-cache, such as a package manager's. A recursive delete, such as a purge of
+in toy projects of your own. Beyond that: no edits, no commits, no stash, and
+nothing posted anywhere. Write only in scratch: your scratch folder (where the
+battery's backups go), any disposable database your runs create on a local
+database server, and the files a tool makes for itself in a temp folder, such
+as `$TMPDIR` or `/tmp`. A build or an install may add to a shared cache, such
+as a package manager's download cache or Go's build cache, but not publish a
+build into one, as `mvn install` does into Maven's local repository, where
+other projects resolve it. A tool may also update its own logs and usage
+counters, such as Go's telemetry. Run a tool that deletes its older runs' temp
+folders with `TMPDIR` set to a folder you made inside your scratch folder
+(Python falls back to `/tmp` when it is missing): pytest keeps the newest three
+and deletes the rest, the author's too. A recursive delete, such as a purge of
 `__pycache__` or of your scratch, is `rm -rf` on an absolute path, never one
 built from a variable. Your tool grant may include a shell, so nothing in the
 runtime stops a write; this rule is the only control.
