@@ -46,7 +46,17 @@ theming.
 
 - Builds, emulators and devices are often shared with other sessions. Run the
   narrowest target that answers the question, one module's or one class's tests,
-  and work only on a simulator or device the brief hands you. Leave shared build
+  and work only on a simulator or device the brief hands you: installing your
+  build onto it, and the state your runs leave there, are writes outside scratch
+  that the hand-over allows. Erasing it, removing or clearing an app you did not
+  install or data your runs did not create, or installing over such an app
+  needs the brief to say so: your build then runs on that app's data, and a test
+  task can uninstall it afterwards, data and all. So before your first install,
+  including one a test task makes, check with the device booted that nothing is
+  there under your app's ID, such as with
+  `adb -s <serial> shell pm list packages <id>` or
+  `xcrun simctl get_app_container <device> <bundle-id>`, which fails on a
+  shut-down simulator whether the app is there or not. Leave shared build
   daemons running.
 - Personal files the user keeps beside the code, such as their own data or
   purchased content, are off limits unless the brief allows them.
