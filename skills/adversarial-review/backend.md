@@ -51,6 +51,13 @@ Read it with [REVIEWER.md](REVIEWER.md), which it extends.
 - **A migration**: migrate forward and backward against a fresh scratch database.
   A test suite that skips migrations proves nothing about order, seeding or
   reversibility.
+- **A test database**: a runner that derives its test database's name from the
+  configured one, such as Django's `test_<name>`, takes over a database already
+  under that name: depending on its flags it drops and recreates it, often
+  without asking, or reuses it (`--keepdb`, pytest-django's `--reuse-db`). That
+  database can be the author's kept copy or a concurrent run's, so give the
+  configured database a name of your own, as
+  [Where you run](REVIEWER.md#where-you-run) step 5 says.
 - **An order-dependent failure**: it reproduces deterministically in a sequential
   run with the polluting module first. A failure that passes locally and fails in
   CI is usually this, not nondeterminism.

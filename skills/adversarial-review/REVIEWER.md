@@ -217,7 +217,18 @@ submodule's config. A write into an environment of theirs, such as their
    doing, so build the base the same way (Method 6). A failure the base does
    not share is a finding. One it shares, or a build that will not finish in
    the time the brief allows, means read instead, unless the running rules name
-   a fallback.
+   a fallback. Local config seeded from the example often names the author's
+   database too: give each database your runs create a name of your own, and
+   where you cannot change the name without editing a tracked file, use a
+   database server in your scratch folder, on a port and socket folder of its
+   own, or read instead. The file that fixes the name often fixes the host and
+   port too, so before your first run that writes, check that the connection
+   settings each runner loads reach your server. For Postgres, start your server
+   with a `cluster_name` of your own and run `SHOW cluster_name` through those
+   settings once the role and database they name exist there: a port number can
+   match another server's. Read any test fixture that changes the settings, such
+   as a conftest's `django_db_modify_db_settings`, since it acts only as the
+   runner writes.
 6. **Check which copy of the code each runner loads**, such as by printing a
    module's `__file__` under it. An environment borrowed from another checkout,
    such as an editable install, loads that checkout's code, and `python -c`
