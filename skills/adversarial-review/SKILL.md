@@ -182,13 +182,23 @@ Give the reviewer the diff (the staged tree or a ref range, not a diff file),
 a one-paragraph intent, the blast radius, the scope files to read (one for each
 kind of change the diff touches, such as frontend for a backend service's
 templates), the relevant ADRs, what you already ran with its counts, and a
-ranked attack list. Ask for `SHIP` / `FIX-FIRST` / `REWORK`, findings ranked by
-severity with `file:line` evidence, and a separate FILE THIS list. On a later
-round, say which round it is and what earlier rounds found, and tell it to
-re-derive rather than grade the fixes: a rewritten claim is not a verified one.
-Also list what earlier rounds verified by running it, and ask it to re-run a
-check only where the text around it changed, so the round spends its budget on
-what moved.
+ranked attack list. Ask for `SHIP` / `FIX-FIRST` / `REWORK` with the intent it
+reviewed against, findings ranked by severity with `file:line` evidence, and a
+separate FILE THIS list. On a later round, say which round it is and what
+earlier rounds found, and tell it to re-derive rather than grade the fixes: a
+rewritten claim is not a verified one. Also list what earlier rounds verified
+by running it, and ask it to re-run a check only where the text around it
+changed, so the round spends its budget on what moved.
+
+**Read the restated intent first.** Each report restates the intent it reviewed
+against, after its verdict. One that differs from yours judged another change,
+so its `SHIP` does not count: verify its findings as usual, and fix the brief
+before the next round. A report that leaves out the verdict or the restated
+intent did not follow the contract, and is no `SHIP` either. Verify the
+findings it lists, taking one without a ran, read or reasoned label as
+**reasoned**. If it lists none, it may have reviewed nothing, so run it again,
+once: a second such report means the reviewer is not running this contract,
+such as a repository's own copy older than it, so fix how it is spawned.
 
 **Pin what it reads.** Give the hash of each file under review (`git rev-parse
 :<path>` for a staged blob, `git rev-parse <commit>:<path>` for a ref range's

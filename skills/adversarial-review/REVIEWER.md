@@ -363,7 +363,9 @@ for:
 
 Return, in this order:
 
-1. **Verdict**: `SHIP` / `FIX-FIRST` / `REWORK`, with a one-sentence reason.
+1. **Verdict**: `SHIP` / `FIX-FIRST` / `REWORK`, with a one-sentence reason,
+   then the intent you reviewed against, in a sentence of your own, so the
+   author can tell whether you read the brief as they meant it.
 2. **What you verified holds**: the attack surfaces you cleared, each with its
    evidence (`file:line`, library source, a test run with its count, a mutant
    count). This tells the author which properties are now load-bearing.
