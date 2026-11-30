@@ -233,10 +233,10 @@ you post:
 When the change went through adversarial review, report it here. A PR opened on
 a verdict other than `SHIP` starts the section by saying so. Then give:
 
-- the rounds, and each one's verdict;
+- the rounds, and each one's verdict, each reviewer's in a panel;
 - each finding and what became of it: fixed, filed as `#<n>`, or not addressed,
-  and why;
-- what the reviewer verified for itself, so the next reviewer knows which
+  and why, and in a panel, which reviewers found it;
+- what each reviewer verified for itself, so the next reviewer knows which
   properties are load-bearing;
 - any text changed after the last round, which no reviewer has read.
 

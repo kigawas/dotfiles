@@ -32,9 +32,10 @@ never the problem. Scope discovered a round at a time is.
 1. **FIX**: implement at the size set by loop rule 1, on a branch cut by
    [open-branch](../open-branch/SKILL.md). A worktree of its own keeps the tree
    the reviewer reads from moving under it.
-2. **Round 1**: spawn the reviewer fresh with the full [prompt shape](#prompt-shape).
-   Verify each finding at source (rule 6). Fix only the confirmed, in-scope ones,
-   each red first (rule 7); out-of-scope findings become issues (rule 3).
+2. **Round 1**: spawn the reviewer fresh with the full
+   [prompt shape](#prompt-shape), or a panel of reviewers (below). Verify each
+   finding at source (rule 6). Fix only the confirmed, in-scope ones, each red
+   first (rule 7); out-of-scope findings become issues (rule 3).
 3. **Round 2**: a fresh spawn again. Say it is round 2 and what round 1 found,
    and tell it to re-derive from the code rather than grade the fixes. A `SHIP`,
    or findings that are precision only, ends the loop. Substantive findings with
@@ -47,13 +48,32 @@ never the problem. Scope discovered a round at a time is.
 
 Two rounds is the budget, not a target; a clean round 1 goes straight to PR.
 
+**A panel** suits round 1 of a one-way door or a change with a wide blast
+radius (the PR's [Merge Danger](../pr/SKILL.md#merge-danger)), or one the user
+asks a panel for: two reviewers or more, each on a different model, so that
+what one misses another may catch. Spawn them at once with the same brief,
+apart from what each needs of its own: a scratch folder, ports, names for what
+it creates, such as databases, containers and a Compose project (named after
+its folder by default), and any simulator or device. Where there is one
+device, or a port or container name a tracked file fixes, hand it to one
+reviewer and have the others read what needs it. Tell each that the others run
+beside it, so it leaves their worktrees, servers and devices alone, and reuses
+no server it did not start: a test runner's reuse setting, such as
+Playwright's `reuseExistingServer`, can reuse one without saying so. pi's
+subagent tool and Claude Code's agent tool each take a `model` for each spawn.
+Verify each finding at source and keep every verified one, whichever reviewer
+found it, noting which did. The round's severity ceiling is the worst of them,
+and the round is a `SHIP` only when every reviewer says so, even when you
+refute every finding of one that did not. Findings with one root cause count as
+one. Later rounds take one reviewer, unless the user asks for more.
+
 **A batch of small fixes** earns one loop over the batch rather than one each. Fix
 them all first, one commit per issue and test-first, with each commit touching
-files of its own, test files included. Spawn one reviewer over the batch and ask
-for a verdict per commit. Then cherry-pick each commit onto its own branch from
-the base, one PR per issue. Seven issues looped separately cost up to twenty-one
-rounds; as one batch they cost two. The trade is depth per change: fair for small
-fixes, wrong for a refactor.
+files of its own, test files included. Review the batch as one change, with one
+reviewer or a panel, and ask for a verdict per commit. Then cherry-pick each
+commit onto its own branch from the base, one PR per issue. Seven issues looped
+separately cost up to twenty-one rounds; as one batch they cost two. The trade
+is depth per change: fair for small fixes, wrong for a refactor.
 
 ## When a review lands on an open PR
 
