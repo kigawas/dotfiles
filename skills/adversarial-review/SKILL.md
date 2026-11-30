@@ -224,13 +224,21 @@ the prompt and add it to the notes, so the next prompt need not carry it.
   inlines it. A repository's own `adversarial-reviewer` definition overrides the
   user-level one.
 - **Codex** has no named subagent. Put the contract, the per-review context and
-  the diff to review in the prompt:
+  the diff to review in a prompt to its non-interactive mode, which reads the
+  prompt from stdin when given `-`
+  ([OpenAI's docs](https://learn.chatgpt.com/docs/non-interactive-mode)):
 
   ```bash
   { cat ~/.agents/skills/adversarial-review/REVIEWER.md \
         ~/.agents/skills/adversarial-review/backend.md review-context.md
-    echo "Review the diff from: git diff origin/main...HEAD"; } | codex review -
+    echo "Review the ref range <base>...<head>"; } | codex exec -
   ```
+
+  `<base>` is the branch the change was cut from: the default branch of the
+  remote it will merge into, such as `origin`, or `upstream` in a fork
+  (`git symbolic-ref --short refs/remotes/<remote>/HEAD`), or for a change
+  stacked on an open PR, that PR's branch. `<head>` is the change's last
+  commit. For the staged tree, name the staged tree in place of a range.
 
   Put each scope file the diff needs after REVIEWER.md; `backend.md` above is
   one example, and a mobile diff also needs `frontend.md`. `review-context.md`
@@ -239,7 +247,14 @@ the prompt and add it to the notes, so the next prompt need not carry it.
   list. Without it the reviewer cannot tell an out-of-scope discovery from an
   in-scope defect, which is rule 2 failing before the review starts.
 
-  By default, Codex's read-only and workspace-write sandboxes refuse
-  `git worktree add`, which writes in `.git`. Where it is refused, a Codex
-  review reads rather than runs ([REVIEWER.md](REVIEWER.md#read-and-run-only)),
-  and its verdict says so.
+  The same docs say this mode runs in a read-only sandbox by default, and the
+  [sandbox docs](https://learn.chatgpt.com/docs/agent-approvals-security) that
+  network access is off by default, and that the default sandbox that lets
+  Codex write the working folder still protects its `.git`. `git worktree add`
+  writes in the repository's Git folder, so where the sandbox refuses it, a
+  Codex review reads rather than runs
+  ([REVIEWER.md](REVIEWER.md#read-and-run-only)). With the network off it
+  cannot fetch a source a claim cites, and the same docs say its web search
+  answers from a cache by default, not from the live page. Where its report
+  leaves out what the contract asks for, read it as
+  [Prompt shape](#prompt-shape) says.
