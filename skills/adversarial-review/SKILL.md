@@ -142,9 +142,14 @@ is depth per change: fair for small fixes, wrong for a refactor.
    it to separate "would hold a commit" from "would read better", and treat a
    clean `SHIP` as a real outcome.
 6. **Verify findings at source before acting.** A reviewer can cite code that
-   exists only on its own branch, or read a stale claim back as fact. Apply the
-   same test to the fix you write in response; that is where the next round's
-   defect usually comes from. **Fix the pattern, not the line**: a finding about
+   exists only on its own branch, or read a stale claim back as fact. So re-run
+   the command of each finding marked **ran** in your own tree, once you have
+   read what it would write there: the reviewer has removed its worktree and
+   stopped its servers by then, and under your config it writes to your own.
+   Open the cited line of each finding marked **read**, and where you can, run
+   what one marked **reasoned** could not, such as its mutant. Verify the fix
+   you write in response the same way; that is where the next round's defect
+   usually comes from. **Fix the pattern, not the line**: a finding about
    one place usually holds wherever the same construct appears (a sibling file,
    another example, the same rule restated), so search the diff for every
    occurrence before the next round.
