@@ -41,3 +41,9 @@ SOFTWARE.
 ```text
 Copyright (c) 2026 HumanLayer
 ```
+
+`skills/technical-prose/` adapts the `unslop` skill in [backnotprop/pstack](https://github.com/backnotprop/pstack), at `skills/unslop/SKILL.md` in commit `427e37b`. It is modified: it covers technical prose only, its rules are rewritten as replacements and regrouped, and the word, punctuation and formatting rules move to `tells.md`. It drops rule 14 (colons), the parentheses part of rule 13 and rule 16's period after a bold lead-in, removes "harness" and "surface" from rule 26, and hedges only where unsure in place of rule 24. That repository is under the same MIT License, reproduced above, with this copyright line:
+
+```text
+Copyright (c) 2026 Lauren Tan
+```

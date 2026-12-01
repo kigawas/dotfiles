@@ -36,10 +36,10 @@ Passing no scope runs all four:
 - `agents/AGENTS.md` — Shared user instructions linked to Claude Code and pi.
 - `agents/skill-lock.json` — Copy of `~/.agents/.skill-lock.json` (`npx skills` lockfile).
 - `commands/` — Slash commands shared by both tools: `/commit`, `/fold`, `/ship`, `/merged`, `/clear-comments`.
-- `skills/` — Twelve skills, grouped by use:
+- `skills/` — Thirteen skills, grouped by use:
   - **Git & PR workflow**: `open-branch`, `pr`, `clear-branch`
   - **Review & scheduled loops**: `adversarial-review`, `author-loop`, `review-loop`
-  - **Design, testing & writing**: `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `writing-tests`, `grilling`, `writing-for-agents`
+  - **Design, testing & writing**: `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `writing-tests`, `grilling`, `writing-for-agents`, `technical-prose`
 
 ### Tool-specific config
 
@@ -66,4 +66,4 @@ pi's `loop`, `secret-guard`, and `command-guard` extensions live in a separate p
 
 ## License
 
-MIT; see [LICENSE](LICENSE). Seven of the skills come from [mattpocock/skills](https://github.com/mattpocock/skills), also MIT (`skills/pr` also adapts HumanLayer's `show-me` skill); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT; see [LICENSE](LICENSE). Seven of the skills come from [mattpocock/skills](https://github.com/mattpocock/skills), also MIT (`skills/pr` also adapts HumanLayer's `show-me` skill), and `skills/technical-prose` adapts the `unslop` skill from [backnotprop/pstack](https://github.com/backnotprop/pstack), also MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
