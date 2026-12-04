@@ -19,7 +19,7 @@ Passing no scope runs all four:
 
 | Scope | Target | What gets linked |
 | --- | --- | --- |
-| `claude` | `~/.claude/` | `CLAUDE.md` (`agents/AGENTS.md`), `commands/`, `agents/*`, and the subset of `skills/` listed in `CLAUDE_SKILLS` |
+| `claude` | `~/.claude/` | `CLAUDE.md` (`agents/AGENTS.md`), `commands/`, `agents/*`, `statusline.sh`, and the subset of `skills/` listed in `CLAUDE_SKILLS` |
 | `pi` | `~/.pi/agent/` | `AGENTS.md`, `prompts/` (`commands/`), `mcp.json`, `extensions/*`, `agents/*` |
 | `gemini` | `~/.gemini/` | `skills/*/` and `antigravity-cli/statusline.sh` (read by `agy`) |
 | `misc` | `~/.agents/skills/`, `~/.config/git/` | All `skills/*/`, `git/config`, `git/ignore` |
@@ -45,6 +45,7 @@ Passing no scope runs all four:
 
 - `claude/agents/`, `pi/agents/` — The `adversarial-reviewer` subagent, one file per tool.
 - `claude/settings.json`, `pi/settings.json`, `gemini/settings.json` — Settings copies for Claude Code, pi, and `agy`.
+- `claude/statusline.sh` — Status line script for Claude Code (shows model and a context usage bar).
 - `gemini/statusline.sh` — Status line script for `agy` (shows model, mode, context usage, and cache hit rate).
 - `pi/extensions/` — `zsh-bang` runs `!` and `!!` commands in zsh with `~/.zshrc`; `idle-compact` compacts a session after 55 minutes idle, before the 1-hour prompt cache expires.
 - `pi/mcp.json` — pi MCP servers (`@playwright/mcp`).

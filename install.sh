@@ -13,6 +13,7 @@
 #     agents/AGENTS.md     -> ~/.claude/CLAUDE.md
 #     commands/            -> ~/.claude/commands
 #     claude/agents/<file> -> ~/.claude/agents/<file>         (one link per file)
+#     claude/statusline.sh -> ~/.claude/statusline.sh
 #     ~/.agents/skills/<name> -> ~/.claude/skills/<name>      (only CLAUDE_SKILLS;
 #                             relative, as npx skills links them for Claude Code)
 #   pi: links into ~/.pi/agent
@@ -104,6 +105,7 @@ if in_scope claude; then
     [ -f "$agent" ] || continue
     link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
   done
+  link "$REPO/claude/statusline.sh" "$HOME/.claude/statusline.sh"
   for skill in "${CLAUDE_SKILLS[@]}"; do
     link "../../.agents/skills/$skill" "$HOME/.claude/skills/$skill"
   done
