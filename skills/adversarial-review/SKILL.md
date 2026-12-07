@@ -146,12 +146,13 @@ is depth per change: fair for small fixes, wrong for a refactor.
    the command of each finding marked **ran** in your own tree, once you have
    read what it would write there: the reviewer has removed its worktree and
    stopped its servers by then, and under your config it writes to your own.
-   Open the cited line of each finding marked **read**, and where you can, run
-   what one marked **reasoned** could not, such as its mutant. Verify the fix
-   you write in response the same way; that is where the next round's defect
-   usually comes from. **Fix the pattern, not the line**: a finding about
-   one place usually holds wherever the same construct appears (a sibling file,
-   another example, the same rule restated), so search the diff for every
+   Open the cited line of each finding marked **read**. For one marked
+   **reasoned**, or with no label, such as a PR comment, open its cited line
+   too and, where you can, run what it could not, such as its mutant. Verify
+   the fix you write in response the same way; that is where the next round's
+   defect usually comes from. **Fix the pattern, not the line**: a finding
+   about one place usually holds wherever the same construct appears (a sibling
+   file, another example, the same rule restated), so search the diff for every
    occurrence before the next round.
 7. **Every fix is red first.** Write the test that fails on the current tree,
    watch it fail, then change production code. A finding fixed without one comes
@@ -198,7 +199,7 @@ intent did not follow the contract, and is no `SHIP` either. Verify the
 findings it lists, taking one without a ran, read or reasoned label as
 **reasoned**. If it lists none, it may have reviewed nothing, so run it again,
 once: a second such report means the reviewer is not running this contract,
-such as a repository's own copy older than it, so fix how it is spawned.
+such as a repository's own copy that differs from it, so fix how it is spawned.
 
 **Pin what it reads.** Give the hash of each file under review (`git rev-parse
 :<path>` for a staged blob, `git rev-parse <commit>:<path>` for a ref range's
@@ -223,9 +224,10 @@ the prompt and add it to the notes, so the next prompt need not carry it.
   so the contract arrives because the reviewer complies, not because the runtime
   inlines it. A repository's own `adversarial-reviewer` definition overrides the
   user-level one.
-- **Codex** has no named subagent. Put the contract, the per-review context and
-  the diff to review in a prompt to its non-interactive mode, which reads the
-  prompt from stdin when given `-`
+- **Codex** can run custom agents, but none ships for this review
+  ([OpenAI's docs](https://learn.chatgpt.com/docs/agent-configuration/subagents)).
+  Put the contract, the per-review context and the diff to review in a prompt
+  to its non-interactive mode, which reads the prompt from stdin when given `-`
   ([OpenAI's docs](https://learn.chatgpt.com/docs/non-interactive-mode)):
 
   ```bash

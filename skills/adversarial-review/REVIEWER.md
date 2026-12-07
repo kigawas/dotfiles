@@ -223,12 +223,21 @@ submodule's config. A write into an environment of theirs, such as their
    database server in your scratch folder, on a port and socket folder of its
    own, or read instead. The file that fixes the name often fixes the host and
    port too, so before your first run that writes, check that the connection
-   settings each runner loads reach your server. For Postgres, start your server
-   with a `cluster_name` of your own and run `SHOW cluster_name` through those
-   settings once the role and database they name exist there: a port number can
-   match another server's. Read any test fixture that changes the settings, such
-   as a conftest's `django_db_modify_db_settings`, since it acts only as the
-   runner writes.
+   settings each runner loads reach your database. For Postgres on a server you
+   start, give it a `cluster_name` of your own and run `SHOW cluster_name`
+   through those settings once the role and database they name exist there: a
+   port number can match another server's. When a script starts your server
+   with fixed options, or your database is on a shared local server, run
+   `SELECT system_identifier, current_database() FROM pg_control_system()`
+   through those settings instead, which any role may. It should return your
+   database's name, and the system identifier that `pg_controldata` prints for
+   your server's data folder, or for a shared server, what the same query
+   returns through its socket folder or address and port, named on the command
+   line in a shell with no `PG` variables set rather than read from those
+   settings: libpq applies an inherited `PGHOSTADDR`, or the `hostaddr` of the
+   service `PGSERVICE` names, over a host you name. Read any test fixture that
+   changes the settings, such as a conftest's `django_db_modify_db_settings`,
+   since it acts only as the runner writes.
 6. **Check which copy of the code each runner loads**, such as by printing a
    module's `__file__` under it. An environment borrowed from another checkout,
    such as an editable install, loads that checkout's code, and `python -c`
