@@ -15,6 +15,7 @@
 
 - Stage explicit file paths with `git add <path>`. Don't use `git add -A`, which stages unrelated in-flight changes.
 - Use semantic branch names that say what the branch changes, such as `feat/csv-export` or `fix/login-redirect`, not generated or random ones.
+- To run tests on a commit's version of some files, such as to see a test fail before your fix, run them in a separate checkout at a `<path>` outside the repo, made with `git worktree add --detach <path> <commit>`, given its own install and with your test files copied in, rather than swapping files in your working tree. Print a loaded module's path from the run to check that it loads that checkout's code, not yours through an editable install, a shared virtualenv, `PYTHONPATH` or a linked `node_modules`, and remove the checkout afterwards with `git worktree remove --force <path>`. Swapping files with `git restore --source` destroys unstaged edits, and `git checkout <commit> -- <paths>` also overwrites staged work.
 
 ## Compaction
 
