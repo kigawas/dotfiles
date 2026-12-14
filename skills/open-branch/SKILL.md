@@ -40,7 +40,19 @@ git worktree add -b <branch> <path> origin/main
 - **Cut a worktree rather than switching a checkout.** Other sessions may be
   working in the shared checkout, and a switch moves the tree under all of them.
   `git worktree list` shows who stands where.
-- **Keep `<path>` outside the repository**, or under a directory git ignores.
+- **Keep `<path>` outside the repository**: in a sibling of the main checkout,
+  such as `../<repo>-wt-1` run from its root, or, for a worktree you remove
+  before the session ends, in your tool's session scratch folder, such as the
+  one Claude Code keeps under `/tmp`. The system can clear `/tmp`, and macOS
+  deletes each file there left untouched for three days, so a branch you keep
+  goes in the sibling. Not in any folder inside the repository, even one git
+  ignores: a tool that searches parent folders, such as Node's module lookup
+  or python-dotenv, finds the main checkout's installs or `.env` from there.
+  If your tool already put you inside the repository, INSTALL in full there
+  before PROVE, and add an empty `.env` (`cd <path> && touch .env`) where the
+  main checkout has one and no `.env.example` seeds it. A package the
+  worktree's install lacks, such as one the branch dropped, still resolves
+  from the main checkout's `node_modules`, so search the code for its imports.
 - **Until the first `git push -u`, the upstream is `origin/main`.** So
   `git status -sb` counts against the base: "behind" means the base moved under
   you. After the push it counts against `origin/<branch>`, and that signal is
