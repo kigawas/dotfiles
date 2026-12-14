@@ -49,10 +49,10 @@ git worktree add -b <branch> <path> origin/main
   ignores: a tool that searches parent folders, such as Node's module lookup
   or python-dotenv, finds the main checkout's installs or `.env` from there.
   If your tool already put you inside the repository, INSTALL in full there
-  before PROVE, and add an empty `.env` (`cd <path> && touch .env`) where the
-  main checkout has one and no `.env.example` seeds it. A package the
-  worktree's install lacks, such as one the branch dropped, still resolves
-  from the main checkout's `node_modules`, so search the code for its imports.
+  before PROVE, `.env` included: the worktree's own `.env` stops the search.
+  A package the worktree's install lacks, such as one the branch dropped,
+  still resolves from the main checkout's `node_modules`, so search the code
+  for its imports.
 - **Until the first `git push -u`, the upstream is `origin/main`.** So
   `git status -sb` counts against the base: "behind" means the base moved under
   you. After the push it counts against `origin/<branch>`, and that signal is
@@ -73,14 +73,33 @@ to cover:
   rewrites the lock without saying so. The exceptions are the commands meant to
   move the lock (`uv add`, `uv lock`, `npm install <pkg>`): frozen, `uv add`
   edits the manifest and leaves the lock behind.
-- **Local config, from the example.** Seed `.env` from the committed
-  `.env.example`, not from the main checkout's `.env`. The main checkout's file may hold
-  real credentials, or a database URL that points both checkouts at one database,
-  where a migrate in the worktree migrates the other one's. Guard the copy
-  (`test -f .env || cp .env.example .env`): run from the wrong directory, an
-  unguarded copy overwrites an untracked file nothing can restore. Placeholder
-  values make a fresh worktree weaker than CI wherever CI injects real secrets,
-  so a test failing on one of those is no evidence CI would fail.
+- **Local config, not the main checkout's.** Seed `.env` from the committed
+  `.env.example`. Where there is none and the main checkout has a `.env`, copy
+  only its key names, commented out, then uncomment and fill in the ones the
+  tests need: the worktree's own database and ports (below) and placeholder
+  secrets. A key left empty would still be set, and override the code's
+  default. Never copy the main checkout's `.env` itself: it may hold real
+  credentials, or a database URL that points both checkouts at one database,
+  where a migrate in the worktree migrates the other one's. Keep the `cd` and
+  the guards in one chain of `&&`, so a failed `cd`, an existing `.env` or a
+  missing source stops the write; with `||`, a failed `cd` runs the write in
+  the wrong folder, and an overwritten untracked file is gone for good. The
+  pattern takes capital names only, since a line inside a multi-line value,
+  such as a private key, can pass for a mixed-case name. An all-capital line
+  still can, so delete any name you don't recognise as a key, judging by the
+  name and a search of the code, not by opening the main checkout's `.env`.
+  Run the first command where the repository commits a `.env.example`, the
+  second where it doesn't:
+
+  ```bash
+  cd <path> && [ ! -e .env ] && cp .env.example .env
+  cd <path> && [ ! -e .env ] && [ -f "<main checkout>/.env" ] &&
+    grep -oE '^(export )?[[:upper:]_][[:upper:][:digit:]_]* *=' \
+      "<main checkout>/.env" | sed 's/^/# /' > .env
+  ```
+
+  Placeholder values make a fresh worktree weaker than CI wherever CI injects
+  real secrets, so a test failing on one of those is no evidence CI would fail.
 - **Build output** the tests read: collected static files, generated code,
   compiled assets.
 - **Shared services, per worktree.** Tests that use a database, cache or server

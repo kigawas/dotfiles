@@ -211,23 +211,24 @@ submodule's config. A write into an environment of theirs, such as their
 5. **Build what your runs need**, as the running rules say, through
    [open-branch](../open-branch/SKILL.md)'s INSTALL and PROVE: from the lock
    as the diff leaves it, without moving it, and with local config seeded from
-   the committed example. Copy nothing from the author's checkout that the
-   running rules do not name: their local config can hold real credentials, or
-   point at their own database. A build or PROVE that fails may be the diff's
-   doing, so build the base the same way (Method 6). A failure the base does
-   not share is a finding. One it shares, or a build that will not finish in
-   the time the brief allows, means read instead, unless the running rules name
-   a fallback. Local config seeded from the example often names the author's
-   database too: give each database your runs create a name of your own, and
-   where you cannot change the name without editing a tracked file, use a
-   database server in your scratch folder, on a port and socket folder of its
-   own, or read instead. The file that fixes the name often fixes the host and
-   port too, so before your first run that writes, check that the connection
-   settings each runner loads reach your database. For Postgres on a server you
-   start, give it a `cluster_name` of your own and run `SHOW cluster_name`
-   through those settings once the role and database they name exist there: a
-   port number can match another server's. When a script starts your server
-   with fixed options, or your database is on a shared local server, run
+   the committed example only, never from the key names of the author's `.env`.
+   Copy nothing from the author's checkout that the running rules do not name:
+   their local config can hold real credentials, or point at their own database.
+   A build or PROVE that fails may be the diff's doing, so build the base the
+   same way (Method 6). A failure the base does not share is a finding. One it
+   shares, or a build that will not finish in the time the brief allows, means
+   read instead, unless the running rules name a fallback. Local config seeded
+   from the example often names the author's database too: give each database
+   your runs create a name of your own, and where you cannot change the name
+   without editing a tracked file, use a database server in your scratch folder,
+   on a port and socket folder of its own, or read instead. The file that fixes
+   the name often fixes the host and port too, so before your first run that
+   writes, check that the connection settings each runner loads reach your
+   database. For Postgres on a server you start, give it a `cluster_name` of
+   your own and run `SHOW cluster_name` through those settings once the role and
+   database they name exist there: a port number can match another server's.
+   When a script starts your server with fixed options, or your database is on a
+   shared local server, run
    `SELECT system_identifier, current_database() FROM pg_control_system()`
    through those settings instead, which any role may. It should return your
    database's name, and the system identifier that `pg_controldata` prints for
