@@ -39,7 +39,8 @@ git worktree add -b <branch> <path> origin/main
   which is wherever the last session left it.
 - **Cut a worktree rather than switching a checkout.** Other sessions may be
   working in the shared checkout, and a switch moves the tree under all of them.
-  `git worktree list` shows who stands where.
+  `git worktree list` shows each worktree and its branch, not the sessions
+  working in it.
 - **Keep `<path>` outside the repository**: in a sibling of the main checkout,
   such as `../<repo>-wt-1` run from its root, or, for a worktree you remove
   before the session ends, in your tool's session scratch folder, such as the

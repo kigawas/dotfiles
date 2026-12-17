@@ -65,9 +65,17 @@ stopping it. Then:
 
 ```bash
 git -C <worktree> status --short
-git -C <worktree> stash list
+git -C <worktree> stash list | grep -F -e ': WIP on <branch>:' -e ': On <branch>:'
 git worktree remove <worktree>
 ```
+
+Every worktree of the repository shares one stash, so `git stash list`, run in
+any of them, shows other branches' entries too. The `grep` keeps the entries
+whose message names this branch; with none, it prints nothing and exits 1. It
+misses entries that name no branch, such as a stash made mid-rebase
+(`WIP on (no branch)`) or left by `--autostash` (`autostash`), so check the full
+list for those too. Each entry may hold work the branch never committed. Report
+it and carry on: removing the worktree and the branch leaves it in the stash.
 
 `git worktree remove` refuses on modified or untracked files, but ignored state
 such as `.venv`, `.env` and build output does not trigger it. So a refusal means
