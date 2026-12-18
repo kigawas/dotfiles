@@ -36,9 +36,9 @@ Passing no scope runs all four:
 - `agents/AGENTS.md` — Shared user instructions linked to Claude Code and pi.
 - `agents/skill-lock.json` — Copy of `~/.agents/.skill-lock.json` (`npx skills` lockfile).
 - `commands/` — Slash commands shared by both tools: `/commit`, `/fold`, `/ship`, `/merged`, `/clear-comments`.
-- `skills/` — Thirteen skills, grouped by use:
+- `skills/` — Fourteen skills, grouped by use:
   - **Git & PR workflow**: `open-branch`, `pr`, `clear-branch`
-  - **Review & scheduled loops**: `adversarial-review`, `author-loop`, `review-loop`
+  - **Review, parallel jobs & scheduled loops**: `adversarial-review`, `in-parallel`, `author-loop`, `review-loop`
   - **Design, testing & writing**: `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `writing-tests`, `grilling`, `writing-for-agents`, `technical-prose`
 
 ### Tool-specific config

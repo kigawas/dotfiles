@@ -41,7 +41,7 @@ REPO="$(cd "$(dirname "$0")" && pwd -P)"
 # Skills Claude Code also reads as personal ones. It prefers a personal skill to
 # a repo's own copy of the same name, so see AGENTS.md before adding one here.
 CLAUDE_SKILLS=(author-loop codebase-design domain-modeling grilling
-  improve-codebase-architecture pr review-loop technical-prose
+  improve-codebase-architecture in-parallel pr review-loop technical-prose
   writing-for-agents writing-tests)
 BACKUP_ROOT="${HOME}/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 APPLY=0
