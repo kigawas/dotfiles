@@ -58,24 +58,44 @@ Confirm from the PR, then delete with `git branch -D`.
 worktree first, **from outside it**: `git worktree remove` will remove the one you
 stand in and leave you in a directory that no longer exists.
 
-First tear down what the worktree started for itself: its test database, a
+First read its state, before you change anything:
+
+```bash
+git -C <worktree> status --long
+```
+
+Unlike `--short`, or a `status.short` setting, `--long` names an operation in
+progress there, such as a rebase, merge, cherry-pick or bisect.
+`git worktree remove` discards that operation, including any changes
+`--autostash` set aside for it, so leave the worktree and the branch in place
+and report them.
+
+If `status` fails, as with `cannot change to` once the system clears a temporary
+folder, an operation's state, an autostash included, lives on in git's own
+folder for the worktree, which `git worktree remove` also deletes. Find that
+folder by its `gitdir` file, with `<worktree>` written as `git worktree list`
+prints it:
+
+```bash
+grep -lFx '<worktree>/.git' "$(git rev-parse --git-common-dir)"/worktrees/*/gitdir
+```
+
+The folder's name can't be guessed: git changes a name that is taken or holds
+characters a branch name cannot, and keeps the old one through
+`git worktree move`. List the folder holding the file the `grep` prints: a
+`rebase-merge`, `rebase-apply`, `sequencer`, `MERGE_HEAD`, `MERGE_AUTOSTASH`,
+`CHERRY_PICK_HEAD`, `REVERT_HEAD` or `BISECT_LOG` there is an operation in
+progress. If the `grep` prints no file, leave the worktree and report it.
+
+Once `status`, or where it failed that listing, shows no operation in
+progress, tear down what the worktree started for itself: its test database, a
 server on its own ports ([open-branch](../open-branch/SKILL.md), INSTALL). If a
 service it holds is serving anyone else, it is shared: report it rather than
 stopping it. Then:
 
 ```bash
-git -C <worktree> status --short
-git -C <worktree> stash list | grep -F -e ': WIP on <branch>:' -e ': On <branch>:'
 git worktree remove <worktree>
 ```
-
-Every worktree of the repository shares one stash, so `git stash list`, run in
-any of them, shows other branches' entries too. The `grep` keeps the entries
-whose message names this branch; with none, it prints nothing and exits 1. It
-misses entries that name no branch, such as a stash made mid-rebase
-(`WIP on (no branch)`) or left by `--autostash` (`autostash`), so check the full
-list for those too. Each entry may hold work the branch never committed. Report
-it and carry on: removing the worktree and the branch leaves it in the stash.
 
 `git worktree remove` refuses on modified or untracked files, but ignored state
 such as `.venv`, `.env` and build output does not trigger it. So a refusal means
@@ -93,8 +113,17 @@ clears each branch's stale tracking ref before anything measures against it.
 ## DELETE
 
 ```bash
-git branch -D <branch>
+git branch -D <branch> && git stash list
 ```
+
+Every worktree of the repository shares one stash, which outlives the branch.
+Run the block once for each branch you delete, including one no worktree
+holds; the `&&` skips the list when `git branch -D` fails. If it fails with
+`not found`, the branch is already gone: run `git stash list` alone. Report each
+entry that names the branch (`WIP on <branch>:` or `On <branch>:`), names no
+branch, such as `WIP on (no branch)` or `autostash`, or names one that no longer
+exists, as an old name does after `git branch -m`. Each may hold work the
+branch never committed: leave it in the stash.
 
 For a batch of stale branches, list the candidates with `git branch -vv`, then
 confirm each separately and record the evidence, because "they all read `gone`"
