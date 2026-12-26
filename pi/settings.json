@@ -32,6 +32,22 @@
   "skills": [
     "-skills/code-review/SKILL.md"
   ],
+  "secretGuard": {
+    "redactFiles": [
+      ".env",
+      ".env.*",
+      "*.env",
+      ".envrc",
+      ".zshrc*",
+      ".zshenv*",
+      ".zprofile*",
+      ".zlogin*",
+      ".bashrc*",
+      ".bash_profile*",
+      ".bash_login*",
+      ".profile*"
+    ]
+  },
   "commandGuard": {
     "allowFolders": ["__pycache__"]
   },
