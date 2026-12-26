@@ -3,7 +3,7 @@ name: adversarial-reviewer
 description: Adversarial review of a diff before it ships, whether backend, frontend, mobile or writing. Use before committing a substantial change, when a repository's AGENTS.md requires an adversarial review, or when asked to attack a diff. Give it the diff, the intent, the blast radius, the scope and what to attack.
 advertise: true
 tools: read, grep, find, ls, bash
-model: magpie/anthropic/claude-opus-5-5
+model: magpie/anthropic/claude-opus-5-6
 thinking: high
 systemPromptMode: replace
 inheritProjectContext: true

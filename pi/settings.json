@@ -2,12 +2,15 @@
   "lastChangelogVersion": "1.4.0",
   "theme": "dark",
   "defaultProvider": "magpie",
-  "defaultModel": "anthropic/claude-opus-5-5",
+  "defaultModel": "anthropic/claude-opus-5-6",
   "defaultThinkingLevel": "xhigh",
   "enabledModels": [
     "magpie/anthropic/claude-opus-5-5",
+    "magpie/anthropic/claude-opus-5-6",
     "magpie/anthropic/claude-sonnet-5-5",
+    "magpie/anthropic/claude-sonnet-5-6",
     "magpie/anthropic/claude-fable-5-1",
+    "magpie/anthropic/claude-fable-5-2",
     "magpie/anthropic/claude-haiku-5-5"
   ],
   "cacheWarming": "streaming",
@@ -19,6 +22,9 @@
         "reserveTokens": 600000
       },
       "magpie/anthropic/claude-opus-5-5": {
+        "reserveTokens": 600000
+      },
+      "magpie/anthropic/claude-opus-5-6": {
         "reserveTokens": 600000
       }
     }

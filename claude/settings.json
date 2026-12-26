@@ -123,6 +123,15 @@
     "claude-haiku-5-5": {
       "effortLevel": "xhigh",
       "autoCompactWindow": 400000
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "xhigh"
+    },
+    "claude-sonnet-5-6": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
     }
   },
   "statusLine": {
