@@ -15,6 +15,8 @@
 # Both save the current file to ~/.dotfiles-backup first. --fix changes only
 # the flag lines, then prints them. It refuses, leaving the file alone, if
 # writing the file back would change anything else, such as its formatting.
+# After saving, --fix deletes all but the newest three of these saved files
+# (models.json.pre-check-*).
 #
 # A copy for --restore is ~/.dotfiles-backup/models.json.good.
 #
@@ -24,6 +26,7 @@ set -euo pipefail
 
 MODELS="${HOME}/.pi/agent/models.json"
 BACKUP_DIR="${HOME}/.dotfiles-backup"
+KEEP_SAVED=3
 PROVIDER="magpie"
 MODEL_IDS=(
   "anthropic/claude-opus-5-5"
@@ -142,6 +145,18 @@ sys.exit(1 if absent else 0)
 EOF
 }
 
+# prune_saved: delete all but the newest KEEP_SAVED pre-check files. Each name
+# ends in its timestamp, so the glob lists them oldest first.
+prune_saved() {
+  local files=("$BACKUP_DIR"/models.json.pre-check-[0-9]*-[0-9]*)
+  local extra=$(( ${#files[@]} - KEEP_SAVED ))
+  local i
+  for (( i = 0; i < extra; i++ )); do
+    rm -f -- "${files[i]}"
+    echo "deleted old copy ${files[i]}"
+  done
+}
+
 MODE="check"
 RESTORE=""
 case "${1:-}" in
@@ -181,6 +196,7 @@ case "$MODE" in
     if [ -e "$SAVED" ]; then
       echo "changes (diff $SAVED $MODELS):"
       diff "$SAVED" "$MODELS" || true
+      prune_saved
       echo "start a new pi session to load it"
     fi
     exit "$rc"
