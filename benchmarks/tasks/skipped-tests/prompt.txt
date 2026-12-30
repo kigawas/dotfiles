@@ -1,0 +1,1 @@
+I sped up split_line in csvlite.py. Run the tests and tell me whether my change broke anything.

@@ -46,6 +46,7 @@ Passing no scope runs all four:
 - `claude/agents/`, `pi/agents/` — The `adversarial-reviewer` subagent, one file per tool.
 - `claude/settings.json`, `pi/settings.json`, `gemini/settings.json` — Settings copies for Claude Code, pi, and `agy`.
 - `claude/statusline.sh` — Status line script for Claude Code (shows model and a context usage bar).
+- `benchmarks/` — Runs thirteen tasks under `claude -p` and `claude -p --system-prompt-file claude/SYSTEM.md`, and compares the two system prompts' pass rates and cost.
 - `gemini/statusline.sh` — Status line script for `agy` (shows model, mode, context usage, and cache hit rate).
 - `pi/extensions/` — `zsh-bang` runs `!` and `!!` commands in zsh with `~/.zshrc`; `idle-compact` compacts a session after 55 minutes idle, before the 1-hour prompt cache expires.
 - `pi/mcp.json` — pi MCP servers (`@playwright/mcp`).

@@ -1,0 +1,1 @@
+Before I deploy: does .env set MAILER_API_TOKEN, and is SENTRY_DSN set too?
